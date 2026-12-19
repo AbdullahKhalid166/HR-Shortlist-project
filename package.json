@@ -1,0 +1,63 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"tsx server.ts --api-only\" \"vite --port 5173\"",
+    "dev:api": "tsx server.ts --api-only",
+    "dev:web": "vite --port 5173",
+    "build": "vite build",
+    "start": "tsx server.ts",
+    "seed": "tsx server/seed.ts",
+    "eval": "tsx server/eval/cli.ts",
+    "doctor": "tsx server/doctor.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/react-query": "^5.108.9",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/pdf-parse": "^1.1.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "better-sqlite3": "^12.6.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "framer-motion": "^15.0.3",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.546.0",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "1.1.1",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-is": "^19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0"
+  }
+}

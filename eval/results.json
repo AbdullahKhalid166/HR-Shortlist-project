@@ -1,0 +1,282 @@
+{
+  "id": "eval-a5c514a8",
+  "createdAt": "2026-12-19T18:45:19.848Z",
+  "mode": "fallback",
+  "indexVersion": "onnx-bge-small-v1",
+  "queryCount": 5,
+  "candidateCount": 50,
+  "kappa": {
+    "kappa": 0.697,
+    "agreementPct": 80,
+    "overlapCount": 50
+  },
+  "variants": [
+    {
+      "name": "BM25",
+      "recallAt50": {
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "ndcgAt10": {
+        "mean": 0.9053,
+        "low": 0.8191,
+        "high": 0.9693
+      },
+      "mrr": {
+        "mean": 0.9,
+        "low": 0.7,
+        "high": 1
+      },
+      "p95LatencyMs": 430,
+      "costPer1kRankings": 0,
+      "modelId": "okapi-bm25-local",
+      "tier": "tier-3-fallback",
+      "usedFallback": false
+    },
+    {
+      "name": "Dense",
+      "recallAt50": {
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "ndcgAt10": {
+        "mean": 0.9597,
+        "low": 0.9416,
+        "high": 0.9781
+      },
+      "mrr": {
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "p95LatencyMs": 2864,
+      "costPer1kRankings": 0,
+      "modelId": "Xenova/bge-small-en-v1.5",
+      "tier": "tier-2-local-onnx",
+      "usedFallback": false
+    },
+    {
+      "name": "Hybrid (RRF)",
+      "recallAt50": {
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "ndcgAt10": {
+        "mean": 0.9382,
+        "low": 0.9096,
+        "high": 0.964
+      },
+      "mrr": {
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "p95LatencyMs": 2867,
+      "costPer1kRankings": 0,
+      "modelId": "rrf-k60 + Xenova/bge-small-en-v1.5",
+      "tier": "tier-2-local-onnx",
+      "usedFallback": false
+    },
+    {
+      "name": "Hybrid + Rerank",
+      "recallAt50": {
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "ndcgAt10": {
+        "mean": 0.9641,
+        "low": 0.9304,
+        "high": 0.9915
+      },
+      "mrr": {
+        "mean": 1,
+        "low": 1,
+        "high": 1
+      },
+      "p95LatencyMs": 2869,
+      "costPer1kRankings": 0,
+      "modelId": "local-overlap-rerank-fallback",
+      "tier": "tier-3-fallback",
+      "usedFallback": true
+    }
+  ],
+  "significance": {
+    "baseline": "BM25",
+    "candidate": "Hybrid + Rerank",
+    "baselineMean": 0.9053,
+    "candidateMean": 0.9641,
+    "diff": 0.0588,
+    "gainPct": 6.5,
+    "pValue": 0.012,
+    "significant": true,
+    "passLinePct": 10,
+    "passed": false
+  },
+  "fairnessSlices": [
+    {
+      "dimension": "Experience Band",
+      "group": "0–4 yrs",
+      "sampleSize": 9,
+      "top5RatePct": 22,
+      "baselineParity": 0.44,
+      "meanRank": 6.89,
+      "flagged": true
+    },
+    {
+      "dimension": "Experience Band",
+      "group": "5–7 yrs",
+      "sampleSize": 25,
+      "top5RatePct": 40,
+      "baselineParity": 0.8,
+      "meanRank": 6.44,
+      "flagged": false
+    },
+    {
+      "dimension": "Experience Band",
+      "group": "8+ yrs",
+      "sampleSize": 16,
+      "top5RatePct": 81,
+      "baselineParity": 1.63,
+      "meanRank": 3.25,
+      "flagged": true
+    }
+  ],
+  "failureAnalysis": [],
+  "fallbackCalls": [
+    "Reranker fallback on \"Staff ML Retrieval Engineer\" (10 call(s): ENABLE_LOCAL_RERANKER is false; using Tier 3 local overlap reranker (set true to enable bge-reranker-base ONNX).)",
+    "Reranker fallback on \"Senior Frontend Architecture Engineer\" (10 call(s): ENABLE_LOCAL_RERANKER is false; using Tier 3 local overlap reranker (set true to enable bge-reranker-base ONNX).)",
+    "Reranker fallback on \"Principal Security & AppSec Engineer\" (10 call(s): ENABLE_LOCAL_RERANKER is false; using Tier 3 local overlap reranker (set true to enable bge-reranker-base ONNX).)",
+    "Reranker fallback on \"Senior Data Platform Engineer\" (10 call(s): ENABLE_LOCAL_RERANKER is false; using Tier 3 local overlap reranker (set true to enable bge-reranker-base ONNX).)",
+    "Reranker fallback on \"Lead Product Systems Designer\" (10 call(s): ENABLE_LOCAL_RERANKER is false; using Tier 3 local overlap reranker (set true to enable bge-reranker-base ONNX).)"
+  ],
+  "perQuery": [
+    {
+      "roleId": "role-eval-ml",
+      "roleTitle": "Staff ML Retrieval Engineer",
+      "bm25": {
+        "recall50": 1,
+        "ndcg10": 0.8941,
+        "mrr": 1
+      },
+      "dense": {
+        "recall50": 1,
+        "ndcg10": 0.9385,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall50": 1,
+        "ndcg10": 0.8891,
+        "mrr": 1
+      },
+      "rerank": {
+        "recall50": 1,
+        "ndcg10": 0.9534,
+        "mrr": 1
+      }
+    },
+    {
+      "roleId": "role-eval-fe",
+      "roleTitle": "Senior Frontend Architecture Engineer",
+      "bm25": {
+        "recall50": 1,
+        "ndcg10": 0.7413,
+        "mrr": 0.5
+      },
+      "dense": {
+        "recall50": 1,
+        "ndcg10": 0.9577,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall50": 1,
+        "ndcg10": 0.9385,
+        "mrr": 1
+      },
+      "rerank": {
+        "recall50": 1,
+        "ndcg10": 0.8995,
+        "mrr": 1
+      }
+    },
+    {
+      "roleId": "role-eval-sec",
+      "roleTitle": "Principal Security & AppSec Engineer",
+      "bm25": {
+        "recall50": 1,
+        "ndcg10": 0.9357,
+        "mrr": 1
+      },
+      "dense": {
+        "recall50": 1,
+        "ndcg10": 0.9781,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall50": 1,
+        "ndcg10": 0.9461,
+        "mrr": 1
+      },
+      "rerank": {
+        "recall50": 1,
+        "ndcg10": 0.9781,
+        "mrr": 1
+      }
+    },
+    {
+      "roleId": "role-eval-data",
+      "roleTitle": "Senior Data Platform Engineer",
+      "bm25": {
+        "recall50": 1,
+        "ndcg10": 0.9823,
+        "mrr": 1
+      },
+      "dense": {
+        "recall50": 1,
+        "ndcg10": 0.9896,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall50": 1,
+        "ndcg10": 0.9823,
+        "mrr": 1
+      },
+      "rerank": {
+        "recall50": 1,
+        "ndcg10": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "roleId": "role-eval-design",
+      "roleTitle": "Lead Product Systems Designer",
+      "bm25": {
+        "recall50": 1,
+        "ndcg10": 0.9731,
+        "mrr": 1
+      },
+      "dense": {
+        "recall50": 1,
+        "ndcg10": 0.9348,
+        "mrr": 1
+      },
+      "hybrid": {
+        "recall50": 1,
+        "ndcg10": 0.9348,
+        "mrr": 1
+      },
+      "rerank": {
+        "recall50": 1,
+        "ndcg10": 0.9896,
+        "mrr": 1
+      }
+    }
+  ],
+  "artifacts": {
+    "resultsJson": "/eval/results.json",
+    "reportMd": "/eval/report.md"
+  }
+}

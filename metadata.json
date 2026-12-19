@@ -1,0 +1,6 @@
+{
+  "name": "Shortlist",
+  "description": "Advanced agentic applicant tracking system where hiring teams upload job descriptions and resumes, AI agents rank candidates with highlighted evidence, and humans sign every decision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
